@@ -13,13 +13,14 @@ from logging.handlers import RotatingFileHandler
 
 # MQTT Settings
 #MQTT_BROKER = "homeassistant.local"
-MQTT_BROKER = "192.168.1.2"
+#MQTT_BROKER = "192.168.222.2"
+MQTT_BROKER = "magnus.thuis"
 MQTT_PORT = 1883
 MQTT_CLIENT_ID = "intergas_boiler"
 MQTT_DISCOVERY_PREFIX = "homeassistant"
 
-DEVICE_ID = "intergas_boiler"
-DEVICE_NAME = "Intergas Boiler"
+DEVICE_ID = "intergas_boiler_test"
+DEVICE_NAME = "Intergas Boiler Test"
 DEVICE_MODEL = "Kombi Kompakt HRE 36/30 A"
 DEVICE_MANUFACTURER = "Intergas"
 
@@ -328,7 +329,8 @@ class MQTTHandler:
 
         # Register sensors
         for sensor_id, config in SENSORS.items():
-            config["unique_id"] = sensor_id
+          #            config["unique_id"] = sensor_id
+            config["unique_id"] = f"{DEVICE_ID}_{sensor_id}"
             config["device"] = settings_device_info if sensor_id in SETTINGS_SENSOR_IDS else device_info
             config["state_topic"] = f"{MQTT_BASE_TOPIC}/{sensor_id}/state"
             config["availability_topic"] = f"{MQTT_BASE_TOPIC}/status"
