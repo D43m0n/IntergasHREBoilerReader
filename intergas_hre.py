@@ -70,6 +70,12 @@ SENSORS = {
         "unit_of_measurement": "rpm",
         "state_class": "measurement"
     },
+    "fan_speed_setpoint": {
+        "name": "Gevraagde ventilatorsnelheid",
+        "device_class": None,
+        "unit_of_measurement": "rpm",
+        "state_class": "measurement"
+    },
     "pump": {
         "name": "CV pomp actief",
         "device_class": None,
